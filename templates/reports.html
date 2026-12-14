@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Reports &amp; Analytics{% endblock %}
+
+{% block head_extra %}
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Reports &amp; Analytics</h1>
+    <p class="page-subtitle">Monthly income, expense, category breakdown, and annual spending trends.</p>
+  </div>
+  <div class="header-actions">
+    <select id="reportMonthSelect" class="form-control" style="width: 150px;" aria-label="Filter by Month"></select>
+    <select id="reportYearSelect" class="form-control" style="width: 105px;" aria-label="Filter by Year"></select>
+    <a id="reportCsvBtn" href="/api/export/csv" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export CSV
+    </a>
+  </div>
+</div>
+
+<!-- Income vs Expense Comparison KPIs -->
+<section class="kpi-grid" aria-label="Report Summary">
+  <div class="kpi-card">
+    <div class="kpi-label">Income Report (<span class="period-label">Period</span>)</div>
+    <div id="repTotalIncome" class="kpi-value tabular-nums amount-income">₹0.00</div>
+    <div id="repIncomeCount" class="kpi-meta">0 income entries</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">Expense Report (<span class="period-label">Period</span>)</div>
+    <div id="repTotalExpense" class="kpi-value tabular-nums amount-expense">₹0.00</div>
+    <div id="repExpenseCount" class="kpi-meta">0 expense entries</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">Net Savings (Income - Expense)</div>
+    <div id="repNetSavings" class="kpi-value tabular-nums">₹0.00</div>
+    <div id="repComparisonText" class="kpi-meta">Income vs Expense comparison</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">Savings Rate</div>
+    <div id="repSavingsRate" class="kpi-value tabular-nums">0%</div>
+    <div class="kpi-meta">Share of income retained</div>
+  </div>
+</section>
+
+<!-- Pie Chart & Income vs Expense Bar Chart -->
+<section class="grid-2" aria-label="Category and Comparison Charts">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Expense Categories (Pie Chart)</h2>
+        <div id="pieChartSubtitle" class="card-subtitle">Share by expense category</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="repPieWrap" class="chart-container">
+        <canvas id="reportExpensePieChart"></canvas>
+      </div>
+      <div id="repPieEmpty" class="chart-empty" style="display: none;">
+        No expenses recorded for the selected period.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Income vs Expenses (Bar Chart)</h2>
+        <div id="barChartSubtitle" class="card-subtitle">Direct comparison for the selected period</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="repBarWrap" class="chart-container">
+        <canvas id="reportComparisonBarChart"></canvas>
+      </div>
+      <div id="repBarEmpty" class="chart-empty" style="display: none;">
+        No transactions recorded for the selected period.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Monthly Spending Trends (12 Months of Selected Year) -->
+<section class="card" style="margin-bottom: 24px;" aria-label="Monthly Spending Trends">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Monthly Spending Trends</h2>
+      <div id="trendSubtitle" class="card-subtitle">Month-by-month income and expense trend across the selected year</div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div id="repTrendWrap" class="chart-container">
+      <canvas id="reportTrendChart"></canvas>
+    </div>
+    <div id="repTrendEmpty" class="chart-empty" style="display: none;">
+      No transactions recorded in this year yet.
+    </div>
+  </div>
+</section>
+
+<!-- Detailed Category-wise Expense & Income Tables -->
+<section class="grid-2" aria-label="Detailed Category Reports">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Category-wise Expense Report</h2>
+        <div class="card-subtitle">Breakdown of spending by category</div>
+      </div>
+    </div>
+    <div id="expenseReportTable">
+      <div class="empty-state">Loading report...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Income Category Report</h2>
+        <div class="card-subtitle">Breakdown of earnings by source</div>
+      </div>
+    </div>
+    <div id="incomeReportTable">
+      <div class="empty-state">Loading report...</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Categories</h1>
+    <p class="page-subtitle">Manage default and custom income and expense categories.</p>
+  </div>
+  <div class="header-actions">
+    <a href="{{ url_for('add_transaction_page') }}" class="btn btn-primary">Add Transaction</a>
+  </div>
+</div>
+
+<div class="grid-sidebar-form">
+  <!-- Add Custom Category Form -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Create Custom Category</h2>
+        <div class="card-subtitle">Default categories are preloaded automatically</div>
+      </div>
+    </div>
+    <form id="addCategoryForm" class="card-body" novalidate>
+      <div id="catFormError" class="form-error"></div>
+
+      <div class="form-group">
+        <label for="catName" class="form-label">Category Name <span class="required-star">*</span></label>
+        <input id="catName" type="text" class="form-control" placeholder="e.g., Rent, Subscriptions, Bonus" maxlength="50" required />
+      </div>
+
+      <div class="form-group">
+        <label for="catType" class="form-label">Category Type <span class="required-star">*</span></label>
+        <select id="catType" class="form-control" required>
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="catColor" class="form-label">Badge Color</label>
+        <input id="catColor" type="color" class="form-control" value="#0f766e" style="height: 42px; padding: 4px;" />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Add Category</button>
+    </form>
+  </div>
+
+  <!-- Category Lists -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Expense Categories</h2>
+          <div class="card-subtitle">Used when recording daily spending</div>
+        </div>
+        <span id="expenseCatCount" class="badge badge-expense">0</span>
+      </div>
+      <div id="expenseCategoriesContainer">
+        <div class="empty-state">Loading expense categories...</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Income Categories</h2>
+          <div class="card-subtitle">Used when recording earnings and inflows</div>
+        </div>
+        <span id="incomeCatCount" class="badge badge-income">0</span>
+      </div>
+      <div id="incomeCategoriesContainer">
+        <div class="empty-state">Loading income categories...</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/categories.js') }}"></script>
+{% endblock %}

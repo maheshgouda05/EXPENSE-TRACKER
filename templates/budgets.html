@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Budgets{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Monthly Budgets</h1>
+    <p class="page-subtitle">Set overall and category-wise monthly expense limits and track real-time usage.</p>
+  </div>
+  <div class="header-actions">
+    <select id="budgetMonthSelect" class="form-control" style="width: 145px;" aria-label="Select Month"></select>
+    <select id="budgetYearSelect" class="form-control" style="width: 105px;" aria-label="Select Year"></select>
+  </div>
+</div>
+
+<!-- Dynamic Budget Alerts Container (80% Warning / 100% Exceeded) -->
+<div id="budgetAlertsContainer"></div>
+
+<!-- Overall Monthly Budget Summary Card -->
+<section class="card" style="margin-bottom: 24px;" aria-label="Overall Monthly Budget">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Overall Monthly Expense Budget</h2>
+      <div id="overallPeriodSubtitle" class="card-subtitle">Tracking total expenses for the selected month</div>
+    </div>
+    <div id="overallStatusBadge"></div>
+  </div>
+  <div id="overallBudgetBody" class="card-body">
+    <div class="empty-state">Loading budget status...</div>
+  </div>
+</section>
+
+<div class="grid-sidebar-form">
+  <!-- Set / Update Budget Form -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Set or Update Budget</h2>
+        <div class="card-subtitle">Applies to the selected month and year</div>
+      </div>
+    </div>
+    <form id="budgetForm" class="card-body" novalidate>
+      <div id="budgetFormError" class="form-error"></div>
+
+      <div class="form-group">
+        <label for="budgetTargetSelect" class="form-label">Budget Scope <span class="required-star">*</span></label>
+        <select id="budgetTargetSelect" class="form-control" required>
+          <option value="">Overall Monthly Budget</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="budgetAmountInput" class="form-label">Monthly Limit (₹) <span class="required-star">*</span></label>
+        <input id="budgetAmountInput" type="number" step="0.01" min="0.01" class="form-control" placeholder="e.g., 15000.00" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Save Budget Limit</button>
+    </form>
+  </div>
+
+  <!-- Category-wise Budgets List -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Category-wise Monthly Budgets</h2>
+        <div class="card-subtitle">Warning triggers at 80% usage; alert triggers above 100%</div>
+      </div>
+    </div>
+    <div id="categoryBudgetsContainer" class="card-body">
+      <div class="empty-state">Loading category budgets...</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/budgets.js') }}"></script>
+{% endblock %}

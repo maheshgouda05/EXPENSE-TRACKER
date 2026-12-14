@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">About Project</h1>
+    <p class="page-subtitle">Software Engineering and Management (SEPM) — AAT-2 Academic Application</p>
+  </div>
+</div>
+
+<div class="about-grid">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Application Purpose</h2>
+    </div>
+    <div class="card-body">
+      <p style="margin-top:0; color:var(--text-secondary);">
+        The <strong>Expense Tracker Application</strong> is a personal finance management web application designed to help individuals record daily income and expenses, organize spending across structured categories, enforce monthly budgets with threshold alerts, and analyze financial trends through interactive charts and CSV reports.
+      </p>
+      <p style="margin-bottom:0; color:var(--text-secondary);">
+        Built with a clean, layered architecture using Flask and SQLite, every dashboard metric, chart, budget progress bar, and report is dynamically computed from persistent relational database records.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Technology Stack</h2>
+    </div>
+    <div class="card-body">
+      <div class="tech-list" style="margin-top:0;">
+        <div class="tech-item">
+          <strong>Frontend</strong>
+          <span>HTML5, CSS3, Vanilla JavaScript</span>
+        </div>
+        <div class="tech-item">
+          <strong>Backend</strong>
+          <span>Python 3 with Flask REST APIs</span>
+        </div>
+        <div class="tech-item">
+          <strong>Database</strong>
+          <span>SQLite 3 (Parameterized SQL)</span>
+        </div>
+        <div class="tech-item">
+          <strong>Data Visualization</strong>
+          <span>Chart.js 4 (Bar, Pie, Doughnut, Line)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Core Implemented Features</h2>
+    </div>
+    <div class="card-body">
+      <ul style="margin:0; padding-left:18px; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px;">
+        <li><strong>Dashboard:</strong> Total balance, income, expenses, current month spending, recent transactions, and live charts.</li>
+        <li><strong>Transaction Management:</strong> Full CRUD operations with search, type/category/date filtering, and date/amount sorting.</li>
+        <li><strong>Category Management:</strong> Pre-seeded default expense &amp; income categories plus custom category creation.</li>
+        <li><strong>Budget Tracking:</strong> Overall and category-wise monthly budgets with 80% warning and 100% exceeded alerts.</li>
+        <li><strong>Reports &amp; Export:</strong> Monthly/yearly income &amp; expense analytics, trend charts, and CSV export.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Database Schema Overview</h2>
+    </div>
+    <div class="card-body">
+      <ul style="margin:0; padding-left:18px; color:var(--text-secondary); display:flex; flex-direction:column; gap:8px;">
+        <li><strong>categories:</strong> Stores category <code>id</code>, <code>name</code>, <code>type</code> (income/expense), <code>color</code>, and <code>is_default</code> flag.</li>
+        <li><strong>transactions:</strong> Stores <code>id</code>, <code>title</code>, positive <code>amount</code>, <code>type</code>, foreign key <code>category_id</code>, ISO <code>date</code>, and <code>description</code>.</li>
+        <li><strong>budgets:</strong> Stores monthly spending caps (<code>month</code>, <code>year</code>, <code>amount</code>) for either overall expenses (<code>category_id IS NULL</code>) or a specific expense category.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
