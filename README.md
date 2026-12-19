@@ -1,3 +1,5 @@
+
+
 # Expense Tracker Application (SEPM AAT-2)
 
 A clean, full-stack personal **Expense Tracker Application** built for the **Software Engineering and Management (SEPM) AAT-2** academic project. It enables users to record daily income and expenses, organize transactions by category, track monthly budgets with threshold alerts, and inspect spending analytics with Chart.js and CSV export.
@@ -86,3 +88,5 @@ python3 -m pytest -v
 | `DELETE` | `/api/budgets/<id>` | Remove a budget entry |
 | `GET` | `/api/reports` | Monthly/annual income & expense reports and 12-month trends |
 | `GET` | `/api/export/csv` | Export filtered transactions as a downloadable CSV file |
+
+hi, this is sepm aat2
